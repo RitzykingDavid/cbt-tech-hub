@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+// Dynamically connect to the backend on port 5000 of the same host (vital for Wi-Fi LAN access)
+const dynamicApiUrl = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.includes('localhost') 
+  ? dynamicApiUrl 
+  : (import.meta.env.VITE_API_BASE_URL || dynamicApiUrl);
 
 export const api = axios.create({
   baseURL: `${API_BASE_URL}/api`,

@@ -15,41 +15,10 @@ import { studentRoutes } from './routes/studentRoutes.js';
 
 const app = express();
 
-const corsOrigins = (process.env.CORS_ORIGINS || '')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
-
-/** Same Wi‑Fi / private LAN (Vite on another host:port) without editing .env when DHCP changes IP */
-function isPrivateLanOrigin(origin) {
-  try {
-    const { hostname } = new URL(origin);
-    if (hostname === 'localhost' || hostname === '127.0.0.1') return true;
-    if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
-    if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
-    const m = /^172\.(\d{1,3})\./.exec(hostname);
-    if (m) {
-      const n = Number(m[1]);
-      if (n >= 16 && n <= 31) return true;
-    }
-    return false;
-  } catch {
-    return false;
-  }
-}
-
 app.use(helmet());
 app.use(
   cors({
-    origin(origin, cb) {
-      if (!origin) return cb(null, true);
-      if (corsOrigins.length === 0) return cb(null, true);
-      if (corsOrigins.includes(origin)) return cb(null, true);
-      if (process.env.NODE_ENV === 'development' && isPrivateLanOrigin(origin)) {
-        return cb(null, true);
-      }
-      return cb(new Error(`CORS blocked origin: ${origin}`));
-    },
+    origin: true,
     credentials: true,
   })
 );
