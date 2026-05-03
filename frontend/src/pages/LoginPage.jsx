@@ -31,8 +31,8 @@ export function LoginPage() {
   return (
     <div className="auth-wrap">
       <form className="card auth-card" onSubmit={handleSubmit}>
-        <h1>CBT Login</h1>
-        <p>Use admin or student credentials.</p>
+        <h1>Login to CBT</h1>
+        <p>Use your student credentials.</p>
         <input
           placeholder="Email"
           type="email"
